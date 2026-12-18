@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Automatic TrueType font subsetting: embedded fonts registered with
+  `addFontTtf()` are subset at `output()` to just the glyphs the document
+  uses (plus `.notdef` and composite-glyph components), rewriting
+  `cmap/glyf/loca/hmtx/hhea/maxp/head/post` with fresh checksums — a full
+  2 MB CJK font shrinks to tens of KB. Enabled by default; disable with
+  `new jsOFD({ fontSubset: false })` or per font via
+  `addFontTtf(..., { subset: false })`. CFF/OTF (`OTTO`), TTC, variable
+  fonts and any unparseable input fall back to embedding the original bytes.
+  Ported from jsPDF's TTF sub-setting approach, with fixes for composite
+  glyph component remapping, `hmtx`/`hhea`/`maxp` counts, and format 12 cmap
+  for supplementary-plane code points.
 - High-level layout APIs: `doc.autoPaging()` (flow text across pages),
   `doc.headerFooter()` (page-range header/footer hooks), `doc.table()`
   (autotable-style engine: header fill, grid, zebra, auto pagination with a

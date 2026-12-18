@@ -18,6 +18,7 @@ import { glyphWidth } from './metrics';
 import type { FontStyle, OutlineNode, RGB } from './types';
 import type { AttachmentData } from './model';
 import { MM_PER_PT, escapeXmlAttr, escapeXmlText, fmt, fnv1a, todayStr, utf8Encode } from './utils';
+import { subsetFont } from './font-subset';
 import type { ZipEntry } from './zip';
 import { OFD_NAMESPACE, colorValue, xmlHeader } from './xml';
 
@@ -68,6 +69,10 @@ export function buildOFDPackage(ctx: BuildContext): ZipEntry[] {
 
   // ---- 1. Collect fonts actually used ----
   const fontsUsed: Record<string, FontUse> = {};
+  // Code points used per embedded font file (keyed by file hash), so the
+  // bytes written to the package can be subset to just the glyphs in use.
+  const usedChars = new Map<string, Set<number>>();
+  const hashOf = (data: Uint8Array): string => `${data.length}:${fnv1a(data)}`;
   for (const page of ctx.pages) {
     for (const obj of page.objects) {
       if (obj.t === 'text') {
@@ -80,6 +85,19 @@ export function buildOFDPackage(ctx: BuildContext): ZipEntry[] {
             id: 0,
           };
         }
+        const ff = fontsUsed[k]!.def.fontFile;
+        if (ff) {
+          const hash = hashOf(ff.data);
+          let set = usedChars.get(hash);
+          if (!set) {
+            set = new Set();
+            usedChars.set(hash, set);
+          }
+          for (const ch of obj.text) {
+            const cp = ch.codePointAt(0);
+            if (cp !== undefined) set.add(cp);
+          }
+        }
       }
     }
   }
@@ -89,7 +107,6 @@ export function buildOFDPackage(ctx: BuildContext): ZipEntry[] {
   const colorSpaceId = nextId++;
   const embeddedFiles = new Map<string, { name: string; data: Uint8Array }>();
   let embeddedIdx = 0;
-  const hashOf = (data: Uint8Array): string => `${data.length}:${fnv1a(data)}`;
   for (const k of Object.keys(fontsUsed)) {
     fontsUsed[k]!.id = nextId++;
     const file = fontsUsed[k]!.def.fontFile;
@@ -97,7 +114,9 @@ export function buildOFDPackage(ctx: BuildContext): ZipEntry[] {
       const hash = hashOf(file.data);
       let entry = embeddedFiles.get(hash);
       if (!entry) {
-        entry = { name: `Font_${embeddedIdx++}.${file.ext}`, data: file.data };
+        const bytes =
+          file.subset === false ? file.data : subsetFont(file.data, usedChars.get(hash) || []);
+        entry = { name: `Font_${embeddedIdx++}.${file.ext}`, data: bytes };
         embeddedFiles.set(hash, entry);
       }
       fontsUsed[k]!.file = entry;

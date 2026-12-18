@@ -138,6 +138,8 @@ export class jsOFD {
   lineJoin = 0;
   /** Miter limit in points; 0 omits the attribute. */
   miterLimit = 0;
+  /** Whether embedded TrueType fonts are subset to the document's used glyphs. */
+  fontSubset = true;
   charSpace = 0; // pt
   lineHeightFactor = 1.15;
   opacity: number | null = null;
@@ -196,6 +198,7 @@ export class jsOFD {
     const ori = String(options.orientation || 'p').toLowerCase();
     this.defaultOrientation = ori === 'landscape' || ori === 'l' ? 'l' : 'p';
     this.floatPrecision = options.floatPrecision || 4;
+    this.fontSubset = options.fontSubset !== false;
 
     const firstSize = this._resolveFormat(options.format || 'a4', this.defaultOrientation);
     this._addPageWithSize(firstSize[0], firstSize[1]);

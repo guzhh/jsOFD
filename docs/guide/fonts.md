@@ -34,9 +34,32 @@ GB/T 33190 规定嵌入字体为 **TrueType（.ttf）**。CFF 轮廓的 OTF（�
 - 手上有 OTF 时先转换：`fonttools ttLib.__main__` 或在线转换均可，但要确认输出为 TrueType 轮廓；
 - TTC 集合字体取第一个字体解析，同样支持。
 
-## 字体子集（控制文件体积）
+## 字体子集（自动控制文件体积）
 
-完整中文字体动辄 10 MB，直接嵌入会让每个 OFD 都巨大。常规做法是**按需子集化**：
+完整中文字体动辄 2–10 MB，直接嵌入会让每个 OFD 都巨大。**jsofd 会在 `output()` 时自动按文档实际用到的字符对 TrueType 字体做子集化**（默认开启），只保留 `.notdef`、用到的字形及复合字形引用的组件字形，并重写 `cmap / glyf / loca / hmtx / hhea / maxp / head / post` 等表、重算校验和。一页只有几十个字的文档，2 MB 的 Noto Sans SC 会被裁到几十 KB。
+
+```ts
+// 默认即开启，无需额外配置
+const doc = new jsOFD();
+doc.addFontTtf('simsun', 'Noto Sans SC', ttf);
+
+// 关闭文档级自动子集（原样嵌入完整字体字节）
+const full = new jsOFD({ fontSubset: false });
+
+// 只对某个字体关闭
+doc.addFontTtf('simsun', 'Noto Sans SC', ttf, { subset: false });
+```
+
+说明与限制：
+
+- **仅对 TrueType（`glyf`）轮廓子集化**。CFF 轮廓的 OTF（`OTTO`）、TTC 集合、可变字体（`fvar`/`gvar`）以及无法解析的数据会**原样嵌入**，不会破坏输出；子集结果若不小于原文件也会回退为原字节。
+- `FontDef.fontFile.data` 始终保留你传入的原始字节（度量计算、预览 `@font-face` 不受影响），只在写入 OFD 包时替换为子集。
+- 同一份字体注册到多个键/样式时仍按内容哈希去重，字符集取这些键用字的并集。
+- 子集之外的字符仍会正常写入文本内容，只是阅读器端按本地字体回退渲染该字形——与手动 `pyftsubset` 子集的行为一致。
+
+### 手动预裁剪（`pyftsubset`）
+
+如果你更希望控制固定的字符集（例如全 GB2312 常用集，约 2 MB，覆盖绝大多数业务文档），仍可先用 fonttools 手动裁剪再交给 `addFontTtf`：
 
 ```sh
 pip install fonttools
@@ -65,7 +88,7 @@ pyftsubset NotoSansSC-Regular.ttf \
 1. **可变字体先实例化为静态**：`fonttools varLib.instancer NotoSansSC[wght].ttf wght=400`，部分阅读器不支持 fvar；
 2. **name 表家族名要与 `addFontTtf` 的 familyName 一致**，避免阅读器按名字二次匹配失败。
 
-子集之外的字符仍会正常写入文本内容，只是阅读器端按本地字体回退渲染该字形——因此业务上建议按目标文档字符集一次性收全。
+手动预裁剪与内置自动子集可以叠加：预裁剪提供较大的基础字符集，输出时仍会进一步裁到实际用字（除非显式关闭 `fontSubset` / `subset`）。
 
 ## addFont()（非嵌入注册）
 

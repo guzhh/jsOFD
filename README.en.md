@@ -104,6 +104,11 @@ under multiple keys is stored once. TTF / TTC (and OTF) parse, but
 files are rejected by strict readers (WPS, 数科). Prefer `.ttf` fonts such as
 [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC).
 
+At output time embedded TrueType fonts are **automatically subset to the
+glyphs the document actually uses** (enabled by default), so a 2 MB CJK font
+shrinks to a few dozen KB. Disable with `new jsOFD({ fontSubset: false })` or
+per font via `addFontTtf(..., { subset: false })`.
+
 ### PDF → OFD
 
 ```ts

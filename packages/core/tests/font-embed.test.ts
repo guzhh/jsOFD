@@ -12,6 +12,13 @@ import { readZip, text } from './helpers/zipreader';
 /** Noto Sans SC (OFL) subset covering the glyphs used below; built with hb-subset. */
 const ttf = readFileSync(join(__dirname, 'fixtures', 'embed-test.ttf'));
 
+function fontBytes(zip: Map<string, Uint8Array>, index = 0): Uint8Array {
+  const entry = `Doc_0/Res/Font_${index}.ttf`;
+  const data = zip.get(entry);
+  if (!data) throw new Error(`missing ${entry}`);
+  return data;
+}
+
 describe('parseFont', () => {
   it('reads units per em, vertical metrics and cmap widths', () => {
     const f = parseFont(ttf);
@@ -42,7 +49,7 @@ describe('addFontTtf / embedding', () => {
     expect(def.unicodeWidths?.get(0x41)).toBeGreaterThan(0);
   });
 
-  it('serializes the font file into Doc_0/Res with a FontFile reference', () => {
+  it('subsets the embedded font file to the document glyphs by default', () => {
     const doc = new jsOFD();
     doc.addFontTtf('simsun', 'Embedded Sans', ttf);
     doc.setFont('simsun');
@@ -50,15 +57,45 @@ describe('addFontTtf / embedding', () => {
     const zip = readZip(doc.output('uint8array') as Uint8Array);
     const pub = text(zip, 'Doc_0/PublicRes.xml');
     expect(pub).toMatch(/<ofd:FontFile>Font_0\.ttf<\/ofd:FontFile>/);
-    const names = [...zip.keys()];
-    const fontEntry = names.find((n) => /^Doc_0\/Res\/Font_0\.ttf$/.test(n));
-    expect(fontEntry).toBeDefined();
-    expect(zip.get(fontEntry!)!.length).toBe(ttf.length);
+    const embedded = fontBytes(zip);
+    expect(embedded.length).toBeLessThanOrEqual(ttf.length);
+
+    const full = parseFont(ttf)!;
+    const sub = parseFont(embedded)!;
+    expect(sub).not.toBeNull();
+    for (const ch of '中文 embedded') {
+      if (ch === ' ') continue;
+      const cp = ch.codePointAt(0)!;
+      expect(sub.glyphs.has(cp)).toBe(true);
+      expect(sub.widths.get(cp)).toBe(full.widths.get(cp));
+    }
+    // Fixture also covers A/B (unused here): they must not survive subsetting.
+    expect(sub.glyphs.has(0x41)).toBe(false);
+    expect(sub.glyphs.has(0x42)).toBe(false);
     const c0 = text(zip, 'Doc_0/Pages/Page_0/Content.xml');
     expect(c0).toContain('中文 embedded');
   });
 
-  it('deduplicates identical font data across registrations', () => {
+  it('keeps the original bytes when subsetting is disabled per font', () => {
+    const doc = new jsOFD();
+    doc.addFontTtf('simsun', 'Embedded Sans', ttf, { subset: false });
+    doc.setFont('simsun');
+    doc.text('中', 20, 40);
+    const zip = readZip(doc.output('uint8array') as Uint8Array);
+    expect(fontBytes(zip).length).toBe(ttf.length);
+    expect(Buffer.from(fontBytes(zip)).equals(Buffer.from(ttf))).toBe(true);
+  });
+
+  it('keeps the original bytes when subsetting is disabled on the document', () => {
+    const doc = new jsOFD({ fontSubset: false });
+    doc.addFontTtf('simsun', 'Embedded Sans', ttf);
+    doc.setFont('simsun');
+    doc.text('中', 20, 40);
+    const zip = readZip(doc.output('uint8array') as Uint8Array);
+    expect(Buffer.from(fontBytes(zip)).equals(Buffer.from(ttf))).toBe(true);
+  });
+
+  it('deduplicates identical font data across registrations and unions glyphs', () => {
     const doc = new jsOFD();
     doc.addFontTtf('simsun', 'Font A', ttf);
     doc.addFontTtf('kaiti', 'Font B', ttf);
@@ -69,6 +106,9 @@ describe('addFontTtf / embedding', () => {
     const zip = readZip(doc.output('uint8array') as Uint8Array);
     const fontFiles = [...zip.keys()].filter((n) => /Res\/Font_\d+\.ttf$/.test(n));
     expect(fontFiles.length).toBe(1);
+    const sub = parseFont(fontBytes(zip))!;
+    expect(sub.glyphs.has('甲'.codePointAt(0)!)).toBe(true);
+    expect(sub.glyphs.has('乙'.codePointAt(0)!)).toBe(true);
   });
 
   it('DeltaX uses exact embedded advance widths', () => {

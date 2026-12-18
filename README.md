@@ -58,6 +58,8 @@ doc.setFont('simsun');
 ```
 
 > 必须使用 **TrueType（.ttf）** 格式。推荐 [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC)。
+>
+> 输出 OFD 时会**按文档实际用字自动对 TrueType 字体做子集化**（默认开启），只保留用到的字形，文件体积大幅减小。可通过 `new jsOFD({ fontSubset: false })` 或 `addFontTtf(..., { subset: false })` 关闭。
 
 ## PDF → OFD
 

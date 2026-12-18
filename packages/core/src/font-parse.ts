@@ -19,13 +19,13 @@ export interface ParsedFont {
   glyphs: Map<number, number>;
 }
 
-interface TableDir {
+export interface TableDir {
   tag: string;
   offset: number;
   length: number;
 }
 
-function readTables(dv: DataView, base: number): TableDir[] {
+export function readTables(dv: DataView, base: number): TableDir[] {
   const numTables = dv.getUint16(base + 4);
   const tables: TableDir[] = [];
   for (let i = 0; i < numTables; i++) {
@@ -44,7 +44,7 @@ function readTables(dv: DataView, base: number): TableDir[] {
   return tables;
 }
 
-function parseCmap(dv: DataView, table: TableDir): Map<number, number> {
+export function parseCmap(dv: DataView, table: TableDir): Map<number, number> {
   const map = new Map<number, number>();
   const base = table.offset;
   const numTables = dv.getUint16(base + 2);

@@ -89,7 +89,7 @@ export const StateApi = {
         ? new Map([...parsed.widths].map(([cp, w]) => [cp, scale(w)] as const))
         : undefined,
       style: opts.style ? normalizeStyle(opts.style) : undefined,
-      fontFile: { data: ttfData, ext },
+      fontFile: { data: ttfData, ext, subset: opts.subset ?? this.fontSubset },
     };
     this.customFonts[key] = def;
     if (opts.alias) {

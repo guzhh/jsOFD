@@ -27,7 +27,7 @@
 
 | 方法                                       | 说明                                                                                                         |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `new jsOFD(options?)`                      | 构造：`{ orientation?, unit?, format?, floatPrecision? }`；也支持 jsPDF 位置参数 `('p', 'mm', 'a4')`         |
+| `new jsOFD(options?)`                      | 构造：`{ orientation?, unit?, format?, floatPrecision?, fontSubset? }`；也支持 jsPDF 位置参数 `('p', 'mm', 'a4')`。`fontSubset` 默认 `true`，输出时按文档用字自动子集化嵌入的 TrueType 字体 |
 | `addPage(format?, orientation?)`           | 追加页面并跳转到它；省略参数沿用当前尺寸                                                                     |
 | `setPage(n)`                               | 跳转到第 n 页（1 基）                                                                                        |
 | `insertPage(n)`                            | 在第 n 页之前插入空页                                                                                        |
@@ -68,7 +68,7 @@
 | `setFontSize(size)`                           | 字号（磅）                                                                                                           |
 | `setCharSpace(n)`                             | 全局字距                                                                                                             |
 | `setLineHeightFactor(n)`                      | 全局默认行距因子                                                                                                     |
-| `addFontTtf(key, familyName, ttfData, opts?)` | 注册并**嵌入** TrueType 字体（TTF/TTC，OTF 需 TrueType 轮廓）；解析 cmap/hmtx/OS-2 获得真实度量，同字节自动去重      |
+| `addFontTtf(key, familyName, ttfData, opts?)` | 注册并**嵌入** TrueType 字体（TTF/TTC，OTF 需 TrueType 轮廓）；解析 cmap/hmtx/OS-2 获得真实度量，同字节自动去重；`output()` 时按文档用字自动子集（`opts.subset: false` 关闭，另见构造选项 `fontSubset`） |
 | `addFont(key, name, style?, opts?)`           | 仅注册声明与度量（不嵌文件）；opts：`{ familyName?, serif?, fixed?, cjk?, ascent?, descent?, widths?, alias? }`      |
 | `getFontList(): string[]`                     | 已注册字体键                                                                                                         |
 | `getFont(): { key, style }`                   | 当前字体                                                                                                             |

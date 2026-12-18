@@ -24,6 +24,11 @@ export interface jsOFDOptions {
   format?: PageFormat;
   /** Number serialization precision (decimals), default 4 */
   floatPrecision?: number;
+  /**
+   * Subset embedded TrueType fonts to the glyphs the document uses (default
+   * true). Set false to embed font files byte-for-byte.
+   */
+  fontSubset?: boolean;
 }
 
 export interface EmbeddedFontFile {
@@ -31,6 +36,11 @@ export interface EmbeddedFontFile {
   data: Uint8Array;
   /** File extension: `ttf` or `otf`. */
   ext: string;
+  /**
+   * Whether the file may be subset to the document's used glyphs at output
+   * time (set by `addFontTtf`; false embeds the original bytes).
+   */
+  subset?: boolean;
 }
 
 /** Font style */
@@ -118,6 +128,12 @@ export interface AddFontOptions {
   style?: FontStyle;
   /** Embedded font file extension override (`ttf` default, `otf` for CFF). */
   fontExt?: string;
+  /**
+   * Subset this font to the document's used glyphs at output time (defaults
+   * to the document-level `fontSubset` option). `false` embeds the original
+   * bytes.
+   */
+  subset?: boolean;
 }
 
 /** Bookmark options */
