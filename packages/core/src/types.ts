@@ -109,6 +109,13 @@ export interface AddFontOptions {
   widths?: Partial<Record<FontStyle, number[]>>;
   /** Alias for setFont lookups */
   alias?: string;
+  /**
+   * Declared style of the font file itself.
+   * Register `normal/bold/italic/bolditalic` as separate keys and context2d
+   * will pick the matching file by `ctx.font` weight/style instead of always
+   * falling back to normal.
+   */
+  style?: FontStyle;
   /** Embedded font file extension override (`ttf` default, `otf` for CFF). */
   fontExt?: string;
 }

@@ -148,8 +148,3 @@ export const RedactApi = {
     return hits;
   },
 };
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends RedactApi {}
-}

@@ -43,10 +43,10 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: /^@hufe921\/jsofd\/pdf$/,
+        find: /^@panku\/jsofd\/pdf$/,
         replacement: resolve(__dirname, '../core/src/pdf-import.ts'),
       },
-      { find: /^@hufe921\/jsofd$/, replacement: resolve(__dirname, '../core/src/index.ts') },
+      { find: /^@panku\/jsofd$/, replacement: resolve(__dirname, '../core/src/index.ts') },
     ],
   },
   build: { outDir: 'dist' },

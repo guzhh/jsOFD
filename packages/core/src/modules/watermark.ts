@@ -185,8 +185,3 @@ function ptWidth(page: { width: number }): number {
 function ptHeight(page: { height: number }): number {
   return page.height;
 }
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends WatermarkApi {}
-}

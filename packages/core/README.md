@@ -6,7 +6,7 @@ Generate OFD fixed-layout documents (Chinese national standard **GB/T 33190-2016
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Hufe921/jsOFD/blob/main/LICENSE)
 
 ```ts
-import { jsOFD } from '@hufe921/jsofd';
+import { jsOFD } from '@panku/jsofd';
 
 const doc = new jsOFD({ unit: 'mm', format: 'a4' });
 doc.setFont('simhei');
@@ -31,13 +31,13 @@ doc.save('meeting.ofd');
 ## 安装
 
 ```sh
-npm install @hufe921/jsofd
+npm install @panku/jsofd
 ```
 
 PDF → OFD 转换需要同时安装可选 peer 依赖：
 
 ```sh
-npm install @hufe921/jsofd pdfjs-dist
+npm install @panku/jsofd pdfjs-dist
 ```
 
 ## 输出

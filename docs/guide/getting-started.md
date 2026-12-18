@@ -3,11 +3,11 @@
 ## 安装
 
 ```sh
-pnpm add @hufe921/jsofd                    # 核心库（零依赖）
-pnpm add @hufe921/jsofd pdfjs-dist         # 如需 PDF → OFD 转换，加装可选 peer 依赖
+pnpm add @panku/jsofd                    # 核心库（零依赖）
+pnpm add @panku/jsofd pdfjs-dist         # 如需 PDF → OFD 转换，加装可选 peer 依赖
 ```
 
-npm / yarn 同理：`npm i @hufe921/jsofd`。CDN（浏览器，UMD 全局变量 `jsOFD`）：
+npm / yarn 同理：`npm i @panku/jsofd`。CDN（浏览器，UMD 全局变量 `jsOFD`）：
 
 ```html
 <script src="https://unpkg.com/jsofd/dist/jsofd.umd.js"></script>
@@ -16,7 +16,7 @@ npm / yarn 同理：`npm i @hufe921/jsofd`。CDN（浏览器，UMD 全局变量 
 ## 第一个文档
 
 ```ts
-import { jsOFD } from '@hufe921/jsofd';
+import { jsOFD } from '@panku/jsofd';
 
 // 构造参数全部可选；默认 A4 纵向、毫米单位
 const doc = new jsOFD({ unit: 'mm', format: 'a4' });
@@ -59,7 +59,7 @@ doc.save('meeting.ofd'); // 浏览器：触发下载
 
 ```js
 // ESM
-import { jsOFD } from '@hufe921/jsofd';
+import { jsOFD } from '@panku/jsofd';
 import { writeFileSync } from 'node:fs';
 
 const doc = new jsOFD('p', 'pt', 'a4');
@@ -69,7 +69,7 @@ doc.text('Hello OFD', 72, 720);
 // 用 output() 拿字节自己写盘：
 writeFileSync('hello.ofd', Buffer.from(doc.output('arraybuffer')));
 
-// CJS: const { jsOFD } = require('@hufe921/jsofd');
+// CJS: const { jsOFD } = require('@panku/jsofd');
 ```
 
 ## 单位与换算
@@ -123,8 +123,8 @@ doc.movePage(2, 5); // 把第 2 页移动到第 5 页的位置
 全部 API 带完整类型与 TSDoc；公共类型（`TextOptions`、`jsOFDOptions`、`PageData` 等）从包根导出，可直接导入：
 
 ```ts
-import { jsOFD } from '@hufe921/jsofd';
-import type { TextOptions, jsOFDOptions } from '@hufe921/jsofd';
+import { jsOFD } from '@panku/jsofd';
+import type { TextOptions, jsOFDOptions } from '@panku/jsofd';
 ```
 
 ## 下一步

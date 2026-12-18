@@ -189,10 +189,3 @@ export const ImageApi = {
 
 /** Structural type of the mixin (merged into jsOFD via declaration merging). */
 export type ImageApi = typeof ImageApi;
-
-// Declaration merging attaches the mixin's members to jsOFD.
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends ImageApi {}
-}

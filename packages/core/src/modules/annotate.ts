@@ -173,8 +173,3 @@ export const AnnotationVisualApi = {
 };
 
 export type AnnotationVisualApi = typeof AnnotationVisualApi;
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends AnnotationVisualApi {}
-}

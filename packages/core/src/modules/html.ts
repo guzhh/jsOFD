@@ -251,8 +251,3 @@ export const HtmlApi = {
 };
 
 export type HtmlApi = typeof HtmlApi;
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends HtmlApi {}
-}

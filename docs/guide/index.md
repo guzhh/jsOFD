@@ -31,7 +31,7 @@ jsOFD 负责：把你在 JS 里调用的 `text()`、`rect()`、`addImage()` 等�
 ## 快速体验
 
 ```ts
-import { jsOFD } from '@hufe921/jsofd';
+import { jsOFD } from '@panku/jsofd';
 
 const doc = new jsOFD({ unit: 'mm', format: 'a4' });
 doc.setFont('simhei');

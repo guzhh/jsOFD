@@ -5,7 +5,7 @@ jsOFD 按 GM/T 0099-2020 附录 C 实现口令加密：包内文件使用随机 
 ## 加密
 
 ```ts
-import { encryptOfdPassword } from '@hufe921/jsofd';
+import { encryptOfdPassword } from '@panku/jsofd';
 
 const encrypted = await encryptOfdPassword(ofdBytes, {
   userName: 'demo',
@@ -35,7 +35,7 @@ const encrypted = await encryptOfdPassword(ofdBytes, {
 ## 解密
 
 ```ts
-import { decryptOfdPassword } from '@hufe921/jsofd';
+import { decryptOfdPassword } from '@panku/jsofd';
 
 const plainBytes = await decryptOfdPassword(encrypted, {
   userName: 'demo',

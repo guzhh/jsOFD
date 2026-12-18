@@ -1,14 +1,14 @@
 {
   "name": "jsofd",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "jsOFD monorepo: packages/core (library) and packages/playground (interactive demo).",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @jsofd/playground dev",
-    "build": "pnpm --filter @hufe921/jsofd build",
-    "publish:npm": "pnpm --filter @hufe921/jsofd publish",
+    "build": "pnpm --filter @panku/jsofd build",
+    "publish:npm": "pnpm --filter @panku/jsofd publish",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "eslint \"packages/*/src/**/*.ts\" \"packages/*/tests/**/*.ts\" --max-warnings 0",

@@ -215,7 +215,7 @@ importers:
 
   packages/playground:
     dependencies:
-      '@hufe921/jsofd':
+      '@panku/jsofd':
         specifier: workspace:*
         version: link:../core
     devDependencies:

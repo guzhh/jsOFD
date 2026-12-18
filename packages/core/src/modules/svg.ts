@@ -110,8 +110,3 @@ export const SvgApi = {
 };
 
 export type SvgApi = typeof SvgApi;
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends SvgApi {}
-}

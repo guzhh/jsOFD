@@ -7,7 +7,7 @@ jsOFD 支持 GB/T 38540-2020 SES V4 电子印章、OFD 多次签章、可见印�
 生产私钥不应进入浏览器或 jsOFD。实现 `Sm2Signer`，把准确的 TBS DER 字节交给 UKey、KMS、密码机或服务端：
 
 ```ts
-import type { Sm2Signer } from '@hufe921/jsofd';
+import type { Sm2Signer } from '@panku/jsofd';
 
 const signer: Sm2Signer = {
   async sign({ tbs, certificate, userId, signal }) {
@@ -23,7 +23,7 @@ const signer: Sm2Signer = {
 制章和签章是两级独立签名。下面用测试签名器演示接口形状：
 
 ```ts
-import { createSesSeal, createLocalTestSm2Signer } from '@hufe921/jsofd';
+import { createSesSeal, createLocalTestSm2Signer } from '@panku/jsofd';
 
 const eSeal = await createSesSeal({
   info: {
@@ -49,7 +49,7 @@ const eSeal = await createSesSeal({
 ## 签章
 
 ```ts
-import { signOfd } from '@hufe921/jsofd';
+import { signOfd } from '@panku/jsofd';
 
 const signedBytes = await signOfd(ofdBytes, {
   eSeal,
@@ -68,7 +68,7 @@ const signedBytes = await signOfd(ofdBytes, {
 验签必须显式提供受信根证书；包内公钥和证书本身不构成信任依据。
 
 ```ts
-import { verifyOfd } from '@hufe921/jsofd';
+import { verifyOfd } from '@panku/jsofd';
 
 const report = await verifyOfd(signedBytes, {
   trustAnchors: [rootCaDer],
@@ -110,7 +110,7 @@ for (const signature of report.signatures) {
 然后运行：
 
 ```sh
-JSOFD_SES_TEST_DIR=/secure/local/path pnpm --filter @hufe921/jsofd exec vitest run tests/manual/ses-interop.test.ts
+JSOFD_SES_TEST_DIR=/secure/local/path pnpm --filter @panku/jsofd exec vitest run tests/manual/ses-interop.test.ts
 ```
 
 脚本先在本地验证单次签章、两次签章和篡改样本，再把 `single.ofd`、`multiple.ofd`、`tampered.ofd` 写到系统临时目录，供数科和福昕检查。真实证书、私钥和生成物不要提交仓库。

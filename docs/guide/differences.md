@@ -9,7 +9,7 @@ jsOFD 的目标是**让 jsPDF 代码零成本迁移到 OFD**：方法名、参�
 ```diff
 - import { jsPDF } from 'jspdf';
 - const doc = new jsPDF();
-+ import { jsOFD } from '@hufe921/jsofd';
++ import { jsOFD } from '@panku/jsofd';
 + const doc = new jsOFD();
 ```
 

@@ -254,8 +254,3 @@ export const TableApi = {
 };
 
 export type TableApi = typeof TableApi;
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends TableApi {}
-}

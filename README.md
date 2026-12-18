@@ -20,7 +20,7 @@
 ## 快速开始
 
 ```ts
-import { jsOFD } from '@hufe921/jsofd';
+import { jsOFD } from '@panku/jsofd';
 
 const doc = new jsOFD({ unit: 'mm', format: 'a4' });
 doc.setFont('simsun');
@@ -31,8 +31,8 @@ doc.save('hello.ofd');
 ## 安装
 
 ```sh
-pnpm add @hufe921/jsofd                 # 核心库
-pnpm add @hufe921/jsofd pdfjs-dist      # + PDF → OFD 转换
+pnpm add @panku/jsofd                 # 核心库
+pnpm add @panku/jsofd pdfjs-dist      # + PDF → OFD 转换
 ```
 
 ## 核心能力
@@ -62,7 +62,7 @@ doc.setFont('simsun');
 ## PDF → OFD
 
 ```ts
-import { pdfToOfd } from '@hufe921/jsofd/pdf';
+import { pdfToOfd } from '@panku/jsofd/pdf';
 const doc = await pdfToOfd(pdfBytes, { workerSrc: '/pdf.worker.min.mjs' });
 doc.save('converted.ofd');
 ```
@@ -70,7 +70,7 @@ doc.save('converted.ofd');
 ## 读取 OFD
 
 ```ts
-import { parseOfd, extractText, pageToSvg } from '@hufe921/jsofd';
+import { parseOfd, extractText, pageToSvg } from '@panku/jsofd';
 
 const ofd = await parseOfd(ofdBytes); // 解析 GB/T 33190 包
 extractText(ofd); // 每页文本

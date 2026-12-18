@@ -5,8 +5,8 @@
  * conversion. Preview (right): stacked pages with zoom; the SVG is a
  * projection of the same object model that serializes into the .ofd.
  */
-import { jsOFD, version } from '@hufe921/jsofd';
-import type { OfdVerifyResult, PageData } from '@hufe921/jsofd';
+import { jsOFD, version } from '@panku/jsofd';
+import type { OfdVerifyResult, PageData } from '@panku/jsofd';
 import type { SesTestMaterial } from '../../core/tests/helpers/ses-material';
 // pdfjs worker served as a local Vite asset (no CDN dependency).
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -731,7 +731,7 @@ async function openOfdFile(): Promise<void> {
   pvOverlayShow('正在解析 OFD…');
   log(`⏳ 读取 ${selectedPdf.name} (${(selectedPdf.size / 1024).toFixed(1)} KB)`, 'dim');
   try {
-    const { openOfd } = await import('@hufe921/jsofd');
+    const { openOfd } = await import('@panku/jsofd');
     const buf = new Uint8Array(await selectedPdf.arrayBuffer());
     const t0 = performance.now();
     const opened = await openOfd(buf, {
@@ -764,7 +764,7 @@ async function convertPdf(): Promise<void> {
   pvOverlayShow('正在转换 PDF…');
   log(`⏳ 解析 ${selectedPdf.name} (${(selectedPdf.size / 1024).toFixed(1)} KB)`, 'dim');
   try {
-    const { pdfToOfd } = await import('@hufe921/jsofd/pdf');
+    const { pdfToOfd } = await import('@panku/jsofd/pdf');
     const buf = new Uint8Array(await selectedPdf.arrayBuffer());
     const t0 = performance.now();
     // Dev serves pdfjs assets from the workspace node_modules; the production
@@ -825,7 +825,7 @@ async function openOfdFromUrl(url: string): Promise<void> {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const bytes = new Uint8Array(await res.arrayBuffer());
-    const { openOfd } = await import('@hufe921/jsofd');
+    const { openOfd } = await import('@panku/jsofd');
     doc = await openOfd(bytes);
     pageIdx = 0;
     fileName = url.split('/').pop()?.replace(/\?.*$/, '') || 'sample.ofd';
@@ -906,7 +906,7 @@ async function signCurrentDemo(): Promise<void> {
   }
   try {
     const material = await demoMaterial();
-    const { signOfd, verifyOfd } = await import('@hufe921/jsofd');
+    const { signOfd, verifyOfd } = await import('@panku/jsofd');
     const bytes = doc.output('uint8array') as Uint8Array;
     lastSigned = await signOfd(bytes, {
       eSeal: material.eSeal,
@@ -933,7 +933,7 @@ async function verifySignedDemo(): Promise<void> {
   }
   try {
     const material = await demoMaterial();
-    const { verifyOfd } = await import('@hufe921/jsofd');
+    const { verifyOfd } = await import('@panku/jsofd');
     showSignatureReport(await verifyOfd(signed, material.trustOptions()));
   } catch (e) {
     log('✗ 验签失败: ' + (e as Error).message, 'err');
@@ -949,7 +949,7 @@ async function tamperSignedDemo(): Promise<void> {
   try {
     const material = await demoMaterial();
     const [{ verifyOfd }, { unzip }, { zipStore }] = await Promise.all([
-      import('@hufe921/jsofd'),
+      import('@panku/jsofd'),
       import('../../core/src/zip-read'),
       import('../../core/src/zip'),
     ]);

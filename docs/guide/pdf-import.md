@@ -13,7 +13,7 @@ PDF 页 → pdfjs getOperatorList() → 逐条翻译 → jsOFD 页面对象 → 
 ## 基本用法
 
 ```ts
-import { pdfToOfd } from '@hufe921/jsofd/pdf'; // 注意子路径导入
+import { pdfToOfd } from '@panku/jsofd/pdf'; // 注意子路径导入
 
 const doc = await pdfToOfd(pdfBytes, {
   workerSrc: '/pdf.worker.min.mjs', // 浏览器必填（见下）
@@ -54,7 +54,7 @@ const doc = await pdfToOfd(bytes, {
 
 ```ts
 import { readFileSync, writeFileSync } from 'node:fs';
-import { pdfToOfd } from '@hufe921/jsofd/pdf';
+import { pdfToOfd } from '@panku/jsofd/pdf';
 
 const doc = await pdfToOfd(new Uint8Array(readFileSync('in.pdf')));
 writeFileSync('out.ofd', Buffer.from(doc.output('arraybuffer')));

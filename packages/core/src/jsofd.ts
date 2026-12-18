@@ -54,7 +54,30 @@ const DEFAULT_LINE_WIDTH_PT = 0.2 * PT_PER_MM;
 
 type OrientationResolved = 'p' | 'l';
 
+/**
+ * 在此直接合并各功能模块的 API 类型，避免各模块使用
+ * `declare module '../jsofd'` 相对路径增强（tsup 打平声明后该相对路径
+ * 无法解析，导致 addFontTtf/link/setFont 等方法从 d.ts 中丢失）。
+ */
+/* eslint-disable @typescript-eslint/no-unsafe-declaration-merging -- 与下方 class 同名的接口合并用于挂载混合 API */
+export interface jsOFD
+  extends
+    StateApi,
+    TextApi,
+    ShapeApi,
+    ImageApi,
+    AnnotationApi,
+    AnnotationVisualApi,
+    FlowApi,
+    TableApi,
+    HtmlApi,
+    SvgApi,
+    ViewApi,
+    WatermarkApi,
+    RedactApi {}
+
 export class jsOFD {
+  /* eslint-enable @typescript-eslint/no-unsafe-declaration-merging -- 与上方接口合并 */
   /** Active measurement unit. */
   readonly unit: string;
   /** Unit → point scale factor (jsPDF-compatible `internal.scaleFactor`). */

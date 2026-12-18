@@ -42,6 +42,7 @@ export const StateApi = {
       ascent: opts.ascent ?? 800,
       descent: opts.descent ?? -200,
       widths: (opts.widths as FontDef['widths']) || null,
+      style: opts.style ? normalizeStyle(opts.style) : undefined,
     };
     if (opts.alias) {
       FONT_ALIASES[String(opts.alias).toLowerCase()] = key;
@@ -87,6 +88,7 @@ export const StateApi = {
       unicodeWidths: parsed?.widths
         ? new Map([...parsed.widths].map(([cp, w]) => [cp, scale(w)] as const))
         : undefined,
+      style: opts.style ? normalizeStyle(opts.style) : undefined,
       fontFile: { data: ttfData, ext },
     };
     this.customFonts[key] = def;
@@ -295,10 +297,3 @@ export const StateApi = {
 };
 
 export type StateApi = typeof StateApi;
-
-// Declaration merging attaches the mixin's members to jsOFD.
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends StateApi {}
-}

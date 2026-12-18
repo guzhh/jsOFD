@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { jsOFD } from '@hufe921/jsofd';
+import { jsOFD } from '@panku/jsofd';
 
 // 1×1 真 PNG，供 canvas 替身输出
 const TINY_PNG =

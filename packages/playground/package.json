@@ -1,6 +1,6 @@
 {
   "name": "@jsofd/playground",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Interactive jsOFD playground: live code examples, SVG preview and PDF → OFD conversion.",
   "license": "MIT",
@@ -13,7 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@hufe921/jsofd": "workspace:*"
+    "@panku/jsofd": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.20.2",

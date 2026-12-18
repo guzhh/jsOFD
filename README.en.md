@@ -23,7 +23,7 @@ programming model (method names, parameter semantics, units, chaining) and
 serializes to a standards-compliant OFD package instead of PDF:
 
 ```ts
-import { jsOFD } from '@hufe921/jsofd';
+import { jsOFD } from '@panku/jsofd';
 
 const doc = new jsOFD({ unit: 'mm', format: 'a4' });
 doc.setFont('simsun');
@@ -53,8 +53,8 @@ content and `Res/` assets.
 ## Installation
 
 ```sh
-pnpm add @hufe921/jsofd                 # core, zero runtime dependencies
-pnpm add @hufe921/jsofd pdfjs-dist      # + PDF → OFD conversion
+pnpm add @panku/jsofd                 # core, zero runtime dependencies
+pnpm add @panku/jsofd pdfjs-dist      # + PDF → OFD conversion
 ```
 
 | Artifact            | Format  | Use                         |
@@ -80,7 +80,7 @@ doc.save('meeting.ofd');
 ### Node
 
 ```js
-const { jsOFD } = require('@hufe921/jsofd');
+const { jsOFD } = require('@panku/jsofd');
 const doc = new jsOFD('p', 'pt', 'a4'); // positional args also work
 doc.text('Hello OFD', 72, 720);
 doc.save('hello.ofd');
@@ -107,7 +107,7 @@ files are rejected by strict readers (WPS, 数科). Prefer `.ttf` fonts such as
 ### PDF → OFD
 
 ```ts
-import { pdfToOfd } from '@hufe921/jsofd/pdf';
+import { pdfToOfd } from '@panku/jsofd/pdf';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
 const doc = await pdfToOfd(pdfBytes, {

@@ -31,6 +31,12 @@ export interface FontDef {
   widths: FontWidths | null;
   /** Per-code-point widths in 1/1000 em (embedded fonts, exact metrics). */
   unicodeWidths?: Map<number, number>;
+  /**
+   * Declared style of the registered font file (from AddFontOptions.style).
+   * Used by context2d font resolution to pick the exact styled file for
+   * `bold/italic` requests and suppress duplicate faux-bold/italic flags.
+   */
+  style?: FontStyle;
   /** Embedded font file; when present readers never fall back to local fonts. */
   fontFile?: EmbeddedFontFile;
 }

@@ -1,6 +1,6 @@
 # API 参考
 
-按模块分类的完整方法参考。所有方法都在 `jsOFD` 实例上（`import { jsOFD } from '@hufe921/jsofd'`）；坐标单位为构造时的 `unit`（默认毫米），字号恒为磅。各方法完整的 TSDoc 也可在 IDE 中悬停查看。
+按模块分类的完整方法参考。所有方法都在 `jsOFD` 实例上（`import { jsOFD } from '@panku/jsofd'`）；坐标单位为构造时的 `unit`（默认毫米），字号恒为磅。各方法完整的 TSDoc 也可在 IDE 中悬停查看。
 
 ## 目录
 
@@ -189,7 +189,7 @@
 
 ## PDF 转换
 
-独立子路径导入：`import { pdfToOfd, configurePdfImport } from '@hufe921/jsofd/pdf'`
+独立子路径导入：`import { pdfToOfd, configurePdfImport } from '@panku/jsofd/pdf'`
 
 | 导出                                       | 说明                                                                                                                  |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |

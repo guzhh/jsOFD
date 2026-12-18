@@ -301,10 +301,3 @@ export const ShapeApi = {
 };
 
 export type ShapeApi = typeof ShapeApi;
-
-// Declaration merging attaches the mixin's members to jsOFD.
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends ShapeApi {}
-}

@@ -57,10 +57,3 @@ export const AnnotationApi = {
 };
 
 export type AnnotationApi = typeof AnnotationApi;
-
-// Declaration merging attaches the mixin's members to jsOFD.
-
-declare module '../jsofd' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- declaration merging
-  interface jsOFD extends AnnotationApi {}
-}

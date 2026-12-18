@@ -3,7 +3,7 @@
 jsOFD 不仅能生成 OFD，也能**读取**符合 GB/T 33190-2016 的 OFD 包，解析为对象模型后做提取、渲染或二次加工。
 
 ```ts
-import { parseOfd, extractText, pageToSvg } from '@hufe921/jsofd';
+import { parseOfd, extractText, pageToSvg } from '@panku/jsofd';
 
 const ofd = await parseOfd(fileBytes); // Uint8Array | ArrayBuffer
 
