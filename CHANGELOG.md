@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-19
+
 ### Added
 
+- Configurable `OFD.xml` `DocType`: `new jsOFD({ docType: 'OFD-H' })` or
+  `doc.setDocType('OFD-H')` (default remains `'OFD'`), for national
+  medical/health OFD documents (电子病历文书) that require `OFD-H`. `openOfd()`
+  preserves the source package's `DocType` on re-serialisation.
 - Automatic TrueType font subsetting: embedded fonts registered with
   `addFontTtf()` are subset at `output()` to just the glyphs the document
   uses (plus `.notdef` and composite-glyph components), rewriting

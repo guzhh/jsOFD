@@ -1,6 +1,6 @@
 {
   "name": "@panku/jsofd",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Generate OFD (GB/T 33190-2016, Chinese national fixed-layout document standard) files in JavaScript/TypeScript — a jsPDF-compatible API for OFD.",
   "keywords": [
     "ofd",
