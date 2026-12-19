@@ -195,6 +195,15 @@ describe('openOfd', () => {
     expect(doc.outlineRoot.children.map((n) => n.title)).toEqual(['第一页', '第二页']);
     expect(doc.attachments.length).toBe(1);
   });
+
+  it('保留 OFD-H 的 DocType（打开医疗文书再输出不降级）', async () => {
+    const src = new jsOFD({ docType: 'OFD-H' });
+    src.text('病历', 10, 20);
+    const doc = await openOfd(src.output('uint8array') as Uint8Array);
+    expect(doc.docType).toBe('OFD-H');
+    const again = await parseOfd(doc.output('uint8array') as Uint8Array);
+    expect(again.docType).toBe('OFD-H');
+  });
 });
 
 describe('pageToPng', () => {

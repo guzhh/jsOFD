@@ -27,7 +27,7 @@
 
 | 方法                                       | 说明                                                                                                         |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `new jsOFD(options?)`                      | 构造：`{ orientation?, unit?, format?, floatPrecision?, fontSubset? }`；也支持 jsPDF 位置参数 `('p', 'mm', 'a4')`。`fontSubset` 默认 `true`，输出时按文档用字自动子集化嵌入的 TrueType 字体 |
+| `new jsOFD(options?)`                      | 构造：`{ orientation?, unit?, format?, floatPrecision?, fontSubset?, docType? }`；也支持 jsPDF 位置参数 `('p', 'mm', 'a4')`。`fontSubset` 默认 `true`，输出时按文档用字自动子集化嵌入的 TrueType 字体；`docType` 默认 `'OFD'`，国家医疗文书设为 `'OFD-H'` |
 | `addPage(format?, orientation?)`           | 追加页面并跳转到它；省略参数沿用当前尺寸                                                                     |
 | `setPage(n)`                               | 跳转到第 n 页（1 基）                                                                                        |
 | `insertPage(n)`                            | 在第 n 页之前插入空页                                                                                        |
@@ -133,6 +133,7 @@
 | 方法                                                                                 | 说明                                                                                                                          |
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
 | `setProperties({ title?, subject?, author?, keywords?, creator?, creatorVersion? })` | 文档元数据                                                                                                                    |
+| `setDocType(docType)`                                                                | 设置 `OFD.xml` 根元素的 `DocType` 属性：默认 `'OFD'`，国家医疗文书（电子病历）需设为 `'OFD-H'`；空值恢复默认                  |
 | `setCreationDate(date)` / `getCreationDate(type?)`                                   | 创建时间读写                                                                                                                  |
 | `setDisplayMode(zoom, layout?, pmode?)`                                              | 初始视图：`zoom` 为数值或 `'fullwidth' 'fullheight' 'fullpage'`；`pmode: 'UseNone' 'UseOutlines' 'UseThumbs' 'FullScreen'` 等 |
 | `viewerPreferences(options, reset?)`                                                 | 阅读器偏好：`HideToolbar / HideMenubar / HideWindowUI / FitWindow`                                                            |

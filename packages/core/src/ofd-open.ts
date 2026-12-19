@@ -93,6 +93,7 @@ export async function openOfd(
   const doc = new jsOFD({
     unit: 'pt',
     format: first ? [pt(first.width), pt(first.height)] : 'a4',
+    docType: ofd.docType,
   });
 
   // ---- metadata ----

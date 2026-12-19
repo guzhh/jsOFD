@@ -127,7 +127,7 @@ export interface OfdPage {
 }
 
 export interface OfdDocument {
-  /** DocType from OFD.xml — "OFD" or "OFD-H" (GB/T XXXXX archive profile). */
+  /** DocType from OFD.xml — "OFD" or "OFD-H" (national medical document profile). */
   docType: string;
   meta: {
     docId?: string;

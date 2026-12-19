@@ -29,6 +29,7 @@ export type {
   AttachmentOptions,
   DisplayMode,
   DocProperties,
+  DocType,
   FontInfo,
   FontStyle,
   GState,

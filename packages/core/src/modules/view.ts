@@ -1,7 +1,7 @@
 /** Document metadata, viewer preferences and output/serialization. */
 
 import { buildOFDPackage } from '../builder';
-import type { DocProperties, OutputResult, ViewerPreferences } from '../types';
+import type { DocProperties, DocType, OutputResult, ViewerPreferences } from '../types';
 import { IS_NODE, b64Encode, nodeRequire } from '../utils';
 import { zipStore } from '../zip';
 import type { jsOFD } from '../jsofd';
@@ -21,6 +21,17 @@ export const ViewApi = {
   /** Override the document creation date. */
   setCreationDate(this: jsOFD, date: Date | string | number): jsOFD {
     this.creationDate = date instanceof Date ? date : new Date(date);
+    return this;
+  },
+
+  /**
+   * Set the `OFD.xml` root `DocType` attribute.
+   *
+   * Defaults to `'OFD'`. National medical/health OFD documents (电子病历文书)
+   * require `'OFD-H'`. Pass an empty value to restore the default.
+   */
+  setDocType(this: jsOFD, docType: DocType): jsOFD {
+    this.docType = String(docType ?? '').trim() || 'OFD';
     return this;
   },
 
@@ -156,6 +167,7 @@ export const ViewApi = {
       outlineRoot: this.outlineRoot,
       properties: this.properties,
       docID: this.docID,
+      docType: this.docType,
       creationDate: this.creationDate,
       modDate: this.modDate,
       displayMode: this.displayMode,

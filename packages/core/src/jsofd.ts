@@ -23,6 +23,7 @@ import type { ImageRun, PageData } from './model';
 export type { PageData, ImageRun } from './model';
 
 import type {
+  DocType,
   jsOFDOptions,
   Orientation,
   OutlineNode,
@@ -140,6 +141,8 @@ export class jsOFD {
   miterLimit = 0;
   /** Whether embedded TrueType fonts are subset to the document's used glyphs. */
   fontSubset = true;
+  /** `OFD.xml` root `DocType` attribute (`'OFD'` default, `'OFD-H'` for medical documents). */
+  docType: DocType = 'OFD';
   charSpace = 0; // pt
   lineHeightFactor = 1.15;
   opacity: number | null = null;
@@ -199,6 +202,7 @@ export class jsOFD {
     this.defaultOrientation = ori === 'landscape' || ori === 'l' ? 'l' : 'p';
     this.floatPrecision = options.floatPrecision || 4;
     this.fontSubset = options.fontSubset !== false;
+    this.docType = options.docType ? String(options.docType).trim() || 'OFD' : 'OFD';
 
     const firstSize = this._resolveFormat(options.format || 'a4', this.defaultOrientation);
     this._addPageWithSize(firstSize[0], firstSize[1]);

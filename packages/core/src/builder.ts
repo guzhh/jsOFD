@@ -37,6 +37,8 @@ export interface BuildContext {
     creatorVersion: string;
   };
   docID: string;
+  /** `OFD.xml` root `DocType` attribute; defaults to `'OFD'`. */
+  docType?: string;
   creationDate: Date;
   modDate: Date | null;
   displayMode: { zoom: number | string; layout: string; pageMode?: string } | null;
@@ -291,8 +293,9 @@ export function buildOFDPackage(ctx: BuildContext): ZipEntry[] {
   // ---- 7. OFD.xml (entry point) ----
   {
     const p = ctx.properties;
+    const docType = ctx.docType || 'OFD';
     let ofd = xmlHeader();
-    ofd += `<ofd:OFD xmlns:ofd="${OFD_NAMESPACE}" Version="1.0" DocType="OFD">\n`;
+    ofd += `<ofd:OFD xmlns:ofd="${OFD_NAMESPACE}" Version="1.0" DocType="${escapeXmlAttr(docType)}">\n`;
     ofd += `  <ofd:DocBody>\n`;
     ofd += `    <ofd:DocInfo>\n`;
     ofd += `      <ofd:DocID>${ctx.docID}</ofd:DocID>\n`;

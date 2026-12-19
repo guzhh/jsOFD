@@ -150,6 +150,31 @@ describe('OFD 包结构（GB/T 33190-2016）', () => {
   });
 });
 
+describe('DocType（OFD / OFD-H）', () => {
+  const ofdXml = (doc: jsOFD): string =>
+    text(readZip(doc.output('uint8array') as Uint8Array), 'OFD.xml');
+
+  it('默认为 OFD', () => {
+    expect(ofdXml(new jsOFD())).toContain('DocType="OFD"');
+  });
+
+  it('构造选项 docType 可设为 OFD-H（国家医疗文书要求）', () => {
+    const doc = new jsOFD({ docType: 'OFD-H' });
+    doc.text('病历文书', 10, 20);
+    const ofd = ofdXml(doc);
+    expect(ofd).toContain('DocType="OFD-H"');
+    expect(ofd).not.toContain('DocType="OFD"');
+  });
+
+  it('setDocType() 可随时修改，空值恢复默认', () => {
+    const doc = new jsOFD();
+    doc.setDocType('OFD-H');
+    expect(ofdXml(doc)).toContain('DocType="OFD-H"');
+    doc.setDocType('');
+    expect(ofdXml(doc)).toContain('DocType="OFD"');
+  });
+});
+
 describe('公共 SES API', () => {
   it('从包入口导出签章、验签、制章和测试签名器', () => {
     expect(typeof api.signOfd).toBe('function');

@@ -14,6 +14,15 @@ export type Orientation = 'p' | 'portrait' | 'l' | 'landscape';
 /** Measurement unit */
 export type Unit = 'pt' | 'mm' | 'cm' | 'in' | 'inch' | 'px' | 'pc' | 'em' | 'ex';
 
+/**
+ * `OFD.xml` root `DocType` attribute.
+ *
+ * `'OFD'` is the GB/T 33190-2016 default; `'OFD-H'` is required by the
+ * national medical/health OFD document profile (电子病历文书). Other profile
+ * values are passed through as-is.
+ */
+export type DocType = 'OFD' | 'OFD-H' | (string & {});
+
 /** Constructor options */
 export interface jsOFDOptions {
   /** Page orientation, default 'p' (portrait) */
@@ -29,6 +38,11 @@ export interface jsOFDOptions {
    * true). Set false to embed font files byte-for-byte.
    */
   fontSubset?: boolean;
+  /**
+   * `OFD.xml` root `DocType` attribute. Defaults to `'OFD'`; national medical
+   * documents require `'OFD-H'`. Can also be changed later with `setDocType()`.
+   */
+  docType?: DocType;
 }
 
 export interface EmbeddedFontFile {
